@@ -1,4 +1,33 @@
-function App() {
+
+import {useState} from "react"
+function Login() {
+
+  let [email, setEmail] = useState("")
+  let [password, setPassword] = useState("")
+
+  let handleSubmit = async (e) => {
+    e.preventDefault()
+  try{
+    let data = {email, password}
+   let response = await fetch("http://localhost:1000/auth/login", {
+    method: "POST",
+    body: JSON.stringify(data),
+    headers: {
+      "Content-Application":"application/json"
+    }
+
+   })
+
+   console.log(response)
+
+  }catch(err){
+    console.log(err)
+  }
+   
+  }
+
+
+
   return (
     <main className="flex min-h-screen items-center justify-center bg-gray-100 p-6">
       <div className="w-full max-w-sm rounded bg-white p-6 shadow">
@@ -40,4 +69,4 @@ function App() {
   );
 }
 
-export default App;
+export default Login;

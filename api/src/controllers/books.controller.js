@@ -10,13 +10,14 @@ let getAllBooks = (req,res) => {
 
 
 let AddBook = (req,res) => {
-     let {title, author_id, category_id, published_year, available_copies, cover_url} = req.body
+     let {title, author_id, category_id, published_year, available_copies, cover_urll} = req.body
 
-    db.query("INSERT INTO books (title, author_id, category_id, published_year, available_copies, cover_urll) VALUES(?,?,?,?,?,?)", [title, author_id, category_id, published_year, available_copies, cover_url] , (err, result)=>{
-        if(err) res.status(500).json(err)
-        res.status(200).json({
-    message: "Book stored successfully"
-        })
+    db.query("INSERT INTO books (title, author_id, category_id, published_year, available_copies, cover_urll) VALUES(?,?,?,?,?,?)", [title, author_id, category_id, published_year, available_copies, cover_urll] , (err, result)=>{
+       if (err) {
+  return res.status(500).json(err)
+}
+
+return res.json(result)
     })
 
 }

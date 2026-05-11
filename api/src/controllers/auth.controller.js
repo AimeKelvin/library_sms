@@ -106,3 +106,16 @@ export const logout = (req, res) => {
     });
   });
 };
+
+export const checkSession = (req,res )=> {
+  if (req.session.user) {
+    return res.status(200).json({
+      loggedIn: true,
+      user: req.session.user
+    });
+  } else {
+    return res.status(200).json({
+      loggedIn: false
+    });
+  } 
+}

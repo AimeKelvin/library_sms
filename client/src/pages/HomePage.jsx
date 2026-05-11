@@ -1,10 +1,18 @@
 import { useState } from "react";
-
+import { Link } from "react-router-dom";
 function Home() {
   const [borrowedBooks, setBorrowedBooks] = useState(0);
 
   return (
     <main className="min-h-screen bg-[#F8F7F5] px-6 py-8 text-[#222222]">
+        <nav className="mb-8 flex gap-4">
+            <Link to="/">Home</Link>
+            <Link to="/books">Books</Link>
+            <Link to="/members">Members</Link>
+            <Link to="/borrowings">Borrowings</Link>
+            <Link to="/reports">Reports</Link>
+            <Link to="/login">Login</Link>
+      </nav>
       <section className="mx-auto flex min-h-[calc(100vh-64px)] max-w-5xl flex-col justify-center">
         <div className="mb-10">
           <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-black text-2xl text-white">
